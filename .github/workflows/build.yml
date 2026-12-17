@@ -1,0 +1,13 @@
+name: Build plugin
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - run: unzip -o DonutEco-5.1-source.zip
+      - run: mvn -B -f DonutEco/pom.xml package
+      - uses: actions/upload-artifact@v4
+        with: { name: DonutEco-jar, path: DonutEco/target/*.jar }
